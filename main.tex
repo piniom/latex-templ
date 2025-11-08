@@ -1,0 +1,50 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[english, polish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+
+\selectlanguage{polish}
+
+\title{Serious text}
+\author{Szymon Wojtulewicz}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Sekcja}
+To jest pierwsza sekcyja.
+
+\[
+    E = mc^2
+\]
+
+\[
+    \int_0^\infty e^{-x^2} \, dx = \frac{\sqrt{\pi}}{2}
+\]
+
+\[
+    \begin{bmatrix}
+        a & b \\ 
+        c & d
+    \end{bmatrix}
+    \begin{bmatrix}
+        x \\ 
+        y
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        ax + by \\ 
+        cx + dy
+    \end{bmatrix}
+\]
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{ref1} Author, \textit{Title}, Publisher, Year.
+\end{thebibliography}
+
+\end{document}

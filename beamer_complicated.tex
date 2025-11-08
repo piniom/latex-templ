@@ -1,0 +1,161 @@
+\documentclass{beamer}
+
+\usepackage{amsmath, amsfonts}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{multicol}
+
+\title[Enhanced Beamer Demo]{Enhanced Samplee Presentation}
+\author{John Doe}
+\date{\today}
+
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\definecolor{keywordcolor}{rgb}{0.0,0.2,0.6}
+\definecolor{stringcolor}{rgb}{0.6,0.1,0.1}
+\definecolor{commentcolor}{rgb}{0.25,0.5,0.35}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{keywordcolor}\bfseries,
+  stringstyle=\color{stringcolor},
+  commentstyle=\color{commentcolor}\itshape,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Introduction}
+\begin{frame}{Introduction}
+  \begin{itemize}[<+->]
+    \item Overview of topic
+    \item Motivation
+    \item Objectives
+  \end{itemize}
+  \pause
+  \begin{block}{Note}
+    This slide uses overlays and pauses to control the flow.
+  \end{block}
+\end{frame}
+
+\section{Visualization}
+\begin{frame}{TikZ Diagram Example}
+  \begin{center}
+    \begin{tikzpicture}[node distance=2cm, auto, thick]
+      \node[circle, draw=blue!60, fill=blue!20, minimum size=1cm] (A) {A};
+      \node[circle, draw=green!60, fill=green!20, right of=A] (B) {B};
+      \node[circle, draw=red!60, fill=red!20, below of=A] (C) {C};
+      \path[->, >=stealth] (A) edge node {f} (B)
+                           (B) edge[bend left] node {g} (C)
+                           (C) edge[bend left] node {h} (A);
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\section{Mathematics}
+\begin{frame}{Mathematical Example}
+  The Euler–Lagrange equation:
+  \[
+    \frac{d}{dt} \left( \frac{\partial L}{\partial \dot{q}} \right)
+    - \frac{\partial L}{\partial q} = 0
+  \]
+  Example for \(L = \tfrac{1}{2}m\dot{q}^2 - V(q)\):
+  \[
+    m\ddot{q} + \frac{dV}{dq} = 0
+  \]
+  \pause
+  \begin{exampleblock}{Physical Interpretation}
+    This represents Newton's second law in potential form.
+  \end{exampleblock}
+\end{frame}
+
+\section{Data Example}
+\begin{frame}{Table Example}
+  \begin{table}
+    \centering
+    \begin{tabular}{lcc}
+      \toprule
+      Quantity & Symbol & Example Value \\
+      \midrule
+      Mass & \(m\) & 2.0 kg \\
+      Potential & \(V(q)\) & \(9.8q\) J \\
+      Time & \(t\) & 5 s \\
+      \bottomrule
+    \end{tabular}
+    \caption{Physical quantities and sample values.}
+  \end{table}
+\end{frame}
+
+\section{Code Example}
+\begin{frame}[fragile]{Code Example}
+  Example in C++:
+  \begin{lstlisting}[language=C++]
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> nums = {1,2,3,4,5};
+    for (int x : nums)
+        std::cout << "Value: " << x << std::endl;;;;;;
+}
+  \end{lstlisting}
+\end{frame}
+
+\section{Extras}
+\begin{frame}{Transitions and Links}
+  \transdissolve
+  Beamer supports slide transitions. Does it?  
+  \vspace{1em}
+  \begin{itemize}
+    \item \alert{Dissolve}, \textbf{Wipe}, or \textit{Split}
+    \item External link: \href{https://www.latex-project.org}{LaTeX Project}
+  \end{itemize}
+\end{frame}
+
+\section{Conclusion}
+\begin{frame}{Conclusion}
+  \begin{enumerate}[<+->]
+    \item Mathematical and graphical capabilities tested.
+    \item Syntax highlighting verified.
+    \item Transitions, tables, and TikZ render correctly.
+  \end{enumerate}
+\end{frame}
+
+\section{Conclusion}
+\begin{frame}{Conclusion}
+  \begin{enumerate}[<+->]
+    \item Mathematical and graphical capabilities tested.
+    \item Syntax highlighting verified.
+    \item Transitions, tables, and TikZ render correctly.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{References}
+  \begin{thebibliography}{9}
+    \bibitem{lamport1994}
+    L. Lamport,
+    \emph{\LaTeX: A Document Preparation System},
+    Addison-Wesley, 2nd Edition, 1994.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
